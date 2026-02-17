@@ -1,0 +1,57 @@
+{
+	"name": "electrontest",
+	"version": "1.0.0",
+	"description": "",
+	"main": "dist/electron/main.js",
+	"scripts": {
+		"postinstall": "electron-rebuild -f -w better-sqlite3",
+		"dev": "concurrently \"npm run dev --prefix client\" \"wait-on --timeout 30000 http://localhost:5173 && npm run electron:dev\"",
+		"electron:dev": "cross-env NODE_ENV=development tsc -p electron/tsconfig.json --noEmit false && electron dist/electron/main.js",
+		"build": "npm run build --prefix client && tsc -p electron/tsconfig.json",
+		"dist": "npm run build && electron-builder",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:studio": "drizzle-kit studio"
+	},
+	"build": {
+		"appId": "com.yourname.mylighthouse",
+		"productName": "My Lighthouse",
+		"directories": {
+			"output": "release"
+		},
+		"files": [
+			"dist/electron/**/*",
+			"client/dist/**/*"
+		],
+		"mac": {
+			"target": "dmg"
+		},
+		"win": {
+			"target": "nsis",
+			"icon": "assets/icon.ico"
+		},
+		"linux": {
+			"target": "AppImage"
+		}
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"devDependencies": {
+		"@libsql/client": "^0.17.0",
+		"@types/node": "^25.2.3",
+		"concurrently": "^9.2.1",
+		"cross-env": "^10.1.0",
+		"drizzle-kit": "^0.31.9",
+		"electron": "^40.4.1",
+		"electron-builder": "^26.7.0",
+		"electron-rebuild": "^3.2.9",
+		"typescript": "^5.9.3",
+		"wait-on": "^9.0.4"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.45.1",
+		"uuid": "^13.0.0"
+	}
+}

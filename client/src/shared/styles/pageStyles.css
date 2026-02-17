@@ -1,0 +1,15 @@
+@utility modal-padding {
+     @apply px-6 py-4;
+}
+
+@utility page-padding {
+     @apply px-8 py-6;
+}
+
+@utility card-display {
+     @apply bg-card item-shadow border-stroke rounded-lg border p-2 opacity-60;
+}
+
+@utility input-label {
+     @apply text-xs font-bold uppercase;
+}

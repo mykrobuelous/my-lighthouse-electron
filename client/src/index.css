@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&display=swap');
+@import 'tailwindcss';
+@import './shared/styles/utilStyles.css';
+@import './shared/styles/pageStyles.css';
+
+@theme {
+     --color-background: #050505;
+     --color-card: #080909;
+     --color-background-dark: #120705;
+     --color-background-light: #181719;
+
+     --color-stroke: #574f55;
+     --color-item-quest: #363438;
+
+     --color-text-secondary: #4f474d;
+
+     --color-gen-yellow: #edb04a;
+     --color-gen-red: #d8553d;
+     --color-gen-purple: #b153cc;
+     --color-gen-green: #6ba987;
+     --color-gen-blue: #6fa2b7;
+     --color-dark-red: #742c1e;
+     --color-dark-purple: #663074;
+     --color-dark-green: #466c57;
+     --color-dark-yellow: #765929;
+     --color-bright-yellow: #ffff00;
+
+     --color-bar-level: #fca23e;
+     --color-bar-empty: #af4d20;
+     --color-button-green: #41a362;
+     --color-button-cancel: #483e47;
+     --color-input-outside: #2d2c2d;
+}
+
+@layer base {
+     /* Font Family */
+     * {
+          font-family: 'Inter', sans-serif;
+     }
+
+     /* Custom Scrollbar */
+     *::-webkit-scrollbar {
+          display: none;
+     }
+
+     /* Number Scroll */
+     input::-webkit-outer-spin-button,
+     input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+     }
+     input[type='number'] {
+          appearance: textfield;
+     }
+
+     /* Eye Color */
+     input::-ms-reveal,
+     input::-webkit-credentials-auto-fill-button {
+          display: none !important;
+     }
+
+     /* Body Titles */
+     body {
+          @apply text-white;
+          font-family: 'Inter', sans-serif;
+     }
+}
